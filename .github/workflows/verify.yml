@@ -1,0 +1,30 @@
+name: Verify Daymark
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: daymark_ci
+          POSTGRES_PASSWORD: ci_ephemeral_fixture
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d daymark_ci"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_URL: postgresql://postgres:ci_ephemeral_fixture@127.0.0.1:5432/daymark_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - run: ruff check app tests seeds setup_local.py
+      - run: mypy app seeds
+      - run: python -m app.db
+      - run: python -m seeds.demo_notices
+      - run: python -m pytest -q

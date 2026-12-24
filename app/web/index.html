@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daymark · Tax notice tracker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6f2;
+      color: #162f32;
+      font:
+        15px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+      --muted: #566b6b;
+      --green: #006451;
+      --line: #dde4df;
+      --cream: #f5f6f2;
+    }
+    button,
+    input,
+    select,
+    a {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    a,
+    select {
+      cursor: pointer;
+    }
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: inherit;
+    }
+    button:hover,
+    a:hover {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 3px solid #e69236;
+      outline-offset: 2px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font:
+        normal 42px/1.15 Georgia,
+        serif;
+      letter-spacing: -1.4px;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.5px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    p,
+    small,
+    .muted {
+      color: var(--muted);
+    }
+    small {
+      font-size: 13px;
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+      flex: none;
+    }
+    header {
+      background: #123835;
+      color: #fff;
+    }
+    nav,
+    main,
+    footer {
+      max-width: 1240px;
+      padding: 0 36px;
+      margin: auto;
+    }
+    .flex,
+    nav,
+    .btn,
+    .pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pair {
+      justify-content: space-between;
+    }
+    nav {
+      height: 72px;
+      gap: 34px;
+    }
+    .brand {
+      font: bold 26px Georgia;
+      letter-spacing: -1px;
+      margin-right: 18px;
+    }
+    .brand svg {
+      color: #b5e79c;
+      width: 34px;
+      height: 36px;
+    }
+    nav button {
+      height: 100%;
+      color: #d5e5dc;
+      font-size: 15px;
+      border-bottom: 3px solid transparent;
+      padding-top: 3px;
+    }
+    nav button.on {
+      color: white;
+      border-color: #c4ee96;
+    }
+    .right {
+      margin-left: auto;
+    }
+    .tag {
+      color: #d7e8d9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #bbea82;
+      border-radius: 50%;
+    }
+    .top {
+      padding: 34px 0 26px;
+    }
+    .top p {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      background: var(--green);
+      color: white;
+      font-weight: 600;
+      justify-content: center;
+      padding: 12px 18px;
+      gap: 8px;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+    .light {
+      color: #184741;
+      background: white;
+      border: 1px solid #cddbd5;
+      padding: 9px 13px;
+      font-size: 14px;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: minmax(340px, 35%) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .panel,
+    dialog {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 2px 4px #173d3610;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .controls {
+      padding: 19px;
+      display: grid;
+      gap: 14px;
+    }
+    .count,
+    .pill,
+    .state {
+      border-radius: 20px;
+      background: #edf1ef;
+      color: #51615e;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .state {
+      text-transform: capitalize;
+      color: #00614e;
+      background: #e3f4ec;
+    }
+    .pill {
+      color: #215848;
+      background: #e4f3e9;
+    }
+    .soon {
+      background: #fff0d5;
+      color: #895009;
+    }
+    .past {
+      background: #fbe8e3;
+      color: #9a3723;
+    }
+    select,
+    input,
+    .search {
+      border: 1px solid #cad6d1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: white;
+      min-width: 0;
+      width: 100%;
+      height: 43px;
+    }
+    select {
+      width: auto;
+      font-size: 14px;
+    }
+    .search {
+      color: var(--muted);
+      gap: 9px;
+    }
+    .search input {
+      padding: 0;
+      border: 0;
+      height: 35px;
+    }
+    .search:focus-within {
+      outline: 2px solid var(--green);
+    }
+    .search input:focus {
+      outline: 0;
+    }
+    .list {
+      max-height: 678px;
+      overflow: auto;
+      scrollbar-width: thin;
+      border-top: 1px solid var(--line);
+    }
+    .row {
+      display: block;
+      width: 100%;
+      padding: 17px 19px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .row b {
+      font-size: 16px;
+    }
+    .row:hover {
+      background: #f7f9f6;
+    }
+    .row.selected {
+      background: #e9f5ee;
+      box-shadow: inset 4px 0 var(--green);
+    }
+    .row .pair + .pair {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .row .pair {
+      gap: 4px;
+    }
+    .pad {
+      padding: 25px 28px;
+    }
+    .head {
+      padding-bottom: 0;
+    }
+    .head h2 {
+      font-size: 23px;
+    }
+    .head p {
+      margin-top: 4px;
+    }
+    .hero {
+      margin: 20px 0 0;
+      background: #ebf5ed;
+      border: 1px solid #d5e8da;
+      border-radius: 12px;
+      padding: 21px 22px;
+      gap: 14px;
+      display: flex;
+      align-items: center;
+    }
+    .hero .date {
+      font: normal 29px/1.25 Georgia;
+      letter-spacing: -0.6px;
+      margin: 4px 0;
+    }
+    .hero small,
+    .eyebrow {
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #316455;
+    }
+    .hero p {
+      font-size: 14px;
+      color: #325b4d;
+    }
+    .tile {
+      flex: none;
+      text-align: center;
+      background: white;
+      width: 66px;
+      box-shadow: 0 2px 4px #17482a13;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #d5e4da;
+    }
+    .tile strong {
+      font-size: 30px;
+      line-height: 1.45;
+    }
+    .tile b {
+      display: block;
+      background: #176352;
+      color: white;
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      padding: 4px;
+    }
+    .tabs {
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 25px;
+      overflow-x: auto;
+      margin: 6px 0 0;
+      padding: 0 28px;
+    }
+    .tabs button {
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 16px 0 13px;
+      border-bottom: 3px solid transparent;
+    }
+    .tabs button.on {
+      color: var(--green);
+      border-color: var(--green);
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 12px;
+      position: relative;
+      align-items: start;
+      padding-bottom: 19px;
+    }
+    .step:last-child {
+      padding-bottom: 0;
+    }
+    .step:not(.final):before {
+      content: "";
+      width: 1px;
+      background: #d4e3db;
+      position: absolute;
+      left: 15px;
+      top: 30px;
+      bottom: -3px;
+    }
+    .ico {
+      background: #f1f4f1;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      color: #41605c;
+    }
+    .roll .ico {
+      background: #fff3df;
+      color: #8c5a10;
+    }
+    .final .ico {
+      background: var(--green);
+      color: white;
+    }
+    .step p {
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .step small {
+      padding-top: 4px;
+      text-align: right;
+    }
+    .step b {
+      font-size: 15px;
+    }
+    .versions {
+      font-size: 12px;
+      padding: 14px 28px;
+      color: #536961;
+      border-top: 1px solid var(--line);
+      background: #fafbf9;
+    }
+    .note {
+      background: #fff7e8;
+      color: #754a14;
+      border-radius: 9px;
+      padding: 12px 15px;
+      font-size: 14px;
+      margin-top: 16px;
+    }
+    .rulegrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .sources a {
+      color: var(--green);
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      text-underline-offset: 3px;
+    }
+    .sources p {
+      margin: 10px 0;
+    }
+    .sources small {
+      display: block;
+      margin-top: 14px;
+    }
+    .sub {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin: 18px 0;
+    }
+    .sub button {
+      text-decoration: underline;
+      color: var(--green);
+    }
+    .sub p {
+      margin: 5px 0;
+    }
+    footer {
+      padding-top: 22px;
+      padding-bottom: 36px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--green);
+    }
+    dialog {
+      width: min(550px, 95vw);
+      color: inherit;
+      padding: 25px;
+      max-height: 90dvh;
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: #06292690;
+    }
+    form {
+      display: grid;
+      gap: 13px;
+    }
+    form label {
+      display: grid;
+      gap: 4px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    form input,
+    form select {
+      font-weight: 400;
+      font-size: 16px;
+      width: 100%;
+    }
+    form small {
+      font-weight: 400;
+    }
+    #output {
+      margin-top: 15px;
+    }
+    .empty {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty button {
+      color: var(--green);
+      text-decoration: underline;
+    }
+    #detail {
+      scroll-margin: 10px;
+    }
+    .close {
+      font-size: 27px;
+      width: 35px;
+      text-align: center;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--green);
+    }
+    details {
+      margin-top: 12px;
+    }
+    #back {
+      display: none;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 950px) {
+      main,
+      nav,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .board {
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 14px;
+      }
+      .pad {
+        padding: 20px;
+      }
+      .head {
+        padding-bottom: 0;
+      }
+      .hero .date {
+        font-size: 24px;
+      }
+      .tabs {
+        gap: 16px;
+        padding: 0 20px;
+      }
+      .hero {
+        padding: 15px;
+      }
+      .step small {
+        display: none;
+      }
+      .step {
+        row-gap: 4px;
+      }
+      .head h2 {
+        font-size: 20px;
+      }
+      .row {
+        padding: 15px;
+      }
+      .brand {
+        margin-right: 0;
+      }
+    }
+    @media (max-width: 770px) {
+      .board,
+      .rulegrid {
+        grid-template-columns: 1fr;
+      }
+      .list {
+        max-height: 305px;
+      }
+      .top {
+        padding: 22px 0 18px;
+      }
+      h1 {
+        font-size: 33px;
+      }
+      nav {
+        gap: 24px;
+        height: 62px;
+      }
+      .top p {
+        font-size: 13px;
+      }
+      .tag {
+        font-size: 12px;
+      }
+      .pad {
+        padding: 18px;
+      }
+      .head {
+        padding-bottom: 0;
+      }
+      .row {
+        padding: 13px 16px;
+      }
+      #back {
+        display: block;
+        margin-top: 18px;
+        text-align: center;
+        color: var(--green);
+        width: 100%;
+      }
+    }
+    @media (max-width: 560px) {
+      nav,
+      main,
+      footer {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      nav {
+        gap: 18px;
+      }
+      .brand {
+        font-size: 21px;
+        gap: 6px;
+      }
+      .brand svg {
+        width: 26px;
+      }
+      nav button {
+        font-size: 14px;
+      }
+      .tag {
+        display: none;
+      }
+      .top {
+        align-items: start;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .top .btn {
+        width: 100%;
+        padding: 11px;
+      }
+      .hero {
+        gap: 12px;
+        padding: 13px;
+      }
+      .tile {
+        width: 52px;
+      }
+      .hero .date {
+        font-size: 22px;
+      }
+      .hero p {
+        font-size: 13px;
+      }
+      .hero small {
+        font-size: 10px;
+      }
+      .tabs {
+        padding: 0 15px;
+        gap: 16px;
+      }
+      .tabs button {
+        font-size: 13px;
+      }
+      .head .pair {
+        flex-wrap: wrap;
+      }
+      .pad {
+        padding: 17px 15px;
+      }
+      .head {
+        padding-bottom: 0;
+      }
+      .light {
+        padding: 8px 10px;
+      }
+      .search input {
+        font-size: 16px;
+      }
+      .versions {
+        padding: 13px;
+      }
+      .step {
+        column-gap: 10px;
+      }
+      .controls {
+        padding: 14px;
+      }
+      .list {
+        max-height: 256px;
+      }
+      .row .pair + .pair {
+        font-size: 13px;
+      }
+      .row {
+        padding: 12px 14px;
+      }
+      .eyebrow {
+        font-size: 10px;
+      }
+      .tag.right {
+        display: none;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <div class="brand flex">
+        <svg
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="6" width="29" height="26" rx="5" />
+          <path d="M10 3v6m15-6v6M3 14h29M11 23l4 4 9-9" /></svg
+        >Daymark
+      </div>
+      <button id="desk" class="on">Notices</button
+      ><button id="lib">Rule library</button
+      ><span class="right tag"><i class="dot"></i>Fictional demo</span>
+    </nav>
+  </header>
+  <main>
+    <div class="top pair">
+      <div>
+        <h1 id="title">Tax notice tracker</h1>
+        <p id="subtitle">Loading fictional notices…</p>
+      </div>
+      <button class="btn" id="check">
+        <svg
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        >
+          <rect x="4" y="2" width="16" height="20" rx="3" />
+          <path d="M8 7h8M8 12h2m4 0h2m-8 5h2m4 0h2" /></svg
+        >Check a date
+      </button>
+    </div>
+    <div class="board" id="board">
+      <section class="panel" id="queue">
+        <div class="controls">
+          <div class="pair">
+            <div class="flex">
+              <h2>Notices</h2>
+              <span class="count" id="count"></span>
+            </div>
+            <select id="filter" aria-label="Filter notices">
+              <option value="active">Active</option>
+              <option value="week">Next 7 days</option>
+              <option value="all">All notices</option>
+              <option>Open</option>
+              <option>Extended</option>
+              <option>Responded</option>
+              <option>Closed</option>
+              <option>Superseded</option>
+            </select>
+          </div>
+          <label class="search flex"
+            ><svg
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15l6 6" /></svg
+            ><input
+              type="search"
+              placeholder="Search by type or label"
+              aria-label="Search by type or label"
+              id="query"
+          /></label>
+        </div>
+        <div id="list" class="list"></div>
+      </section>
+      <section
+        class="panel"
+        id="detail"
+        aria-label="Selected notice"
+        tabindex="-1"
+      ></section>
+    </div>
+    <button id="back">Back to notices ↑</button>
+    <section id="library" class="rulegrid" hidden></section>
+  </main>
+  <footer id="footer">
+    Fictional notices only. No tax or legal advice. If dates differ, trust the
+    printed date, seek qualified help and record a correction.
+  </footer>
+  <dialog id="modal" aria-labelledby="heading">
+    <form id="form">
+      <div class="pair">
+        <h2 id="heading">Check a date</h2>
+        <button type="button" class="close" aria-label="Close" id="close">
+          ×
+        </button>
+      </div>
+      <p>Use fictional dates only. This check won’t save a notice.</p>
+      <label>Notice type<select id="type" name="notice_type"></select></label
+      ><small id="help"></small>
+      <label
+        >Notice date<input type="date" required name="notice_date" id="start"
+      /></label>
+      <label id="mail"
+        >Mailing date<input type="date" name="mailing_date"
+      /></label>
+      <label id="printed"
+        >Printed date<input type="date" name="printed_date"
+      /></label>
+      <label id="appt"
+        >Appointment date (optional)<input type="date" name="appointment_date"
+      /></label>
+      <label
+        >Received date (optional)<input type="date" name="received_date"
+      /></label>
+      <button class="btn" type="submit">Calculate deadline</button>
+    </form>
+    <div id="output" aria-live="polite"></div>
+    <small
+      >Fictional dates only. No tax or legal advice. Follow the date on a real
+      notice and seek qualified help.</small
+    >
+  </dialog>
+  <script>
+    const bundle = /*DATA*/ null;
+    const $ = (id) => document.getElementById(id),
+      esc = (x) =>
+        String(x)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+    const icons = {
+      start:
+        "M6 3v5m12-5v5M3 11h18 M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2",
+      add: "M12 5v14M5 12h14",
+      roll: "M4 5v8q0 3 3 3h13M15 11l5 5-5 5",
+      final: "M4 12l5 5L20 6",
+      file: "M12 3v12M6 9l6 6 6-6M4 15v5h16v-5",
+      printed: "M12 4v10m0 4v2",
+    };
+    const icon = (k) =>
+      '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="' +
+      icons[k] +
+      '"/></svg>';
+    const day = (d) => new Date(d + "T00:00:00Z"),
+      fmt = (d, opt = { dateStyle: "full" }) =>
+        day(d).toLocaleDateString("en-US", { ...opt, timeZone: "UTC" }),
+      short = (d) =>
+        fmt(d, {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }),
+      add = (d, n) =>
+        new Date(+day(d) + n * 86400000).toISOString().slice(0, 10);
+    const stamp = bundle.day || new Date().toISOString().slice(0, 10),
+      live = !!bundle.reader;
+    let rules = [],
+      notices = [],
+      selected,
+      tab = "Calculation",
+      filtered = [],
+      currentRule;
+    const ruleFor = (code) =>
+      rules.find((r) => [r.notice_type, ...r.aliases].includes(code));
+    const active = (n) => n.days_remaining !== null;
+    const primary = (n) =>
+      n.computations.find(
+        (c) => c.current && c.deadline_date === n.next_date,
+      ) || n.computations.at(-1);
+    function timeLabel(days) {
+      return days === 0
+        ? "Due today"
+        : days < 0
+          ? Math.abs(days) + "d past"
+          : days === 1
+            ? "1 day left"
+            : days + " days left";
+    }
+    async function api(path, body, blob = false) {
+      const r = await fetch(path, {
+        headers: {
+          "X-API-Key": bundle.reader,
+          "Content-Type": "application/json",
+        },
+        method: body ? "POST" : "GET",
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      if (!r.ok) throw Error((await r.json()).message || "Request failed.");
+      return blob ? r.blob() : r.json();
+    }
+    function source(r, links = r.citations) {
+      return (
+        '<div class="sources"><h3>' +
+        esc(r.title) +
+        "</h3><p>" +
+        esc(r.explanation) +
+        "</p><p><b>Start</b> · " +
+        r.start_date_rule.replaceAll("_", " ") +
+        "<br><b>Window</b> · " +
+        (r.window_days === null
+          ? "As printed"
+          : r.window_days === 0
+            ? "Immediate"
+            : r.window_days + " calendar days") +
+        "<br><b>Roll</b> · " +
+        r.roll_policy.replaceAll("_", " ") +
+        "<br><b>Extension</b> · " +
+        r.extension_policy +
+        "</p>" +
+        links
+          .map(
+            (s) =>
+              '<a target="_blank" rel="noopener noreferrer" href="' +
+              esc(s.url) +
+              '">' +
+              esc(s.title) +
+              " ↗</a>",
+          )
+          .join("") +
+        "<small>Rule v" +
+        r.version +
+        " · Reviewed " +
+        fmt(r.reviewed) +
+        "<br>Review by " +
+        fmt(r.review_by) +
+        "</small></div>"
+      );
+    }
+    function trace(c) {
+      return c.trace
+        .map((s) => {
+          let title = {
+            start: s.reason?.[0]?.toUpperCase() + s.reason?.slice(1),
+            add:
+              +s.reason === 0
+                ? "Immediate marker"
+                : "Add " + s.reason + " calendar days",
+            roll: "Skip " + s.reason,
+            printed: "Printed date differs",
+            final: "Tracked date",
+          }[s.kind];
+          return (
+            '<div class="step ' +
+            s.kind +
+            '"><span class="ico">' +
+            icon(s.kind) +
+            "</span><div><b>" +
+            esc(title) +
+            "</b><p>" +
+            fmt(s.date) +
+            "</p></div><small>" +
+            {
+              start: "Start",
+              add: "Window",
+              roll: "Move 1 day",
+              final: "Result",
+              printed: "Use earlier date",
+            }[s.kind] +
+            "</small></div>"
+          );
+        })
+        .join("");
+    }
+    function notes(messages) {
+      return messages.length
+        ? '<div class="note">' + messages.map(esc).join("<br>") + "</div>"
+        : "";
+    }
+    function renderList() {
+      let q = $("query").value.trim().toLowerCase(),
+        f = $("filter").value.toLowerCase();
+      filtered = notices.filter(
+        (n) =>
+          (f === "all" ||
+            f === n.status ||
+            (f === "active" && active(n)) ||
+            (f === "week" &&
+              active(n) &&
+              n.days_remaining >= 0 &&
+              n.days_remaining <= 7)) &&
+          [n.notice_type, n.fictional_label, primary(n).stage]
+            .join(" ")
+            .toLowerCase()
+            .includes(q),
+      );
+      if (!filtered.includes(selected)) selected = filtered[0];
+      $("count").textContent = filtered.length;
+      $("list").innerHTML =
+        filtered
+          .map(
+            (n) =>
+              '<button data-id="' +
+              n.id +
+              '" class="row ' +
+              (selected === n ? "selected" : "") +
+              '" aria-pressed="' +
+              (selected === n) +
+              '"><span class="pair"><b>' +
+              esc(n.notice_type) +
+              '</b><span class="pill ' +
+              (active(n) && n.days_remaining < 0
+                ? "past"
+                : active(n) && n.days_remaining <= 7
+                  ? "soon"
+                  : "") +
+              '">' +
+              (active(n) ? timeLabel(n.days_remaining) : n.status) +
+              '</span></span><span class="pair"><span>' +
+              esc(n.fictional_label) +
+              "</span><span>" +
+              short(n.next_date || primary(n).deadline_date) +
+              "</span></span></button>",
+          )
+          .join("") ||
+        '<p class="empty">No matching notices. <button id="reset">Reset filters</button></p>';
+      draw();
+    }
+    function draw() {
+      const n = selected;
+      if (!n) {
+        $("detail").innerHTML =
+          '<div class="empty">Select a notice to view its dates.</div>';
+        return;
+      }
+      const c = primary(n),
+        d = c.deadline_date,
+        r = ruleFor(n.notice_type),
+        open = n.computations.filter((x) => x.current),
+        list = open.length ? open : [c];
+      const tabs = ["Calculation", "Reminders", "History", "Sources"];
+      let body = "";
+      if (tab === "Calculation") {
+        body = list
+          .map(
+            (x) =>
+              (list.length > 1
+                ? '<h3 class="sub">' + x.purpose + "</h3>"
+                : "") + trace(x),
+          )
+          .join("");
+        if (n.received_date)
+          body +=
+            '<p class="sub">Received ' +
+            fmt(n.received_date) +
+            ". Receipt does not change the start date.</p>";
+        body += notes([...n.warnings, ...c.warnings]);
+      }
+      if (tab === "Reminders")
+        body =
+          list
+            .map(
+              (x) =>
+                "<h3>" +
+                esc(x.purpose) +
+                "</h3>" +
+                x.reminders
+                  .map(
+                    (m) =>
+                      '<div class="sub pair"><div><b>' +
+                      fmt(m.remind_on) +
+                      "</b><p>" +
+                      (m.offset_days
+                        ? m.offset_days + " days before"
+                        : "On the date") +
+                      '</p></div><span class="state">' +
+                      m.status +
+                      "</span></div>",
+                  )
+                  .join(""),
+            )
+            .join("") +
+          "<small>Calendar events only. No emails or texts are sent.</small>";
+      if (tab === "History")
+        body =
+          (n.replaced_by || n.supersedes_notice_id
+            ? '<div class="flex">' +
+              [
+                [n.replaced_by, "Newer notice"],
+                [n.supersedes_notice_id, "Earlier notice"],
+              ]
+                .filter(([id]) => id)
+                .map(
+                  ([id, t]) =>
+                    '<button class="btn light" data-link="' +
+                    id +
+                    '">' +
+                    t +
+                    " ↗</button>",
+                )
+                .join("") +
+              "</div>"
+            : "") +
+          n.computations
+            .map(
+              (x) =>
+                "<details><summary>" +
+                x.reason +
+                " · " +
+                fmt(x.deadline_date) +
+                '</summary><div class="sub">' +
+                trace(x) +
+                "</div><pre>" +
+                esc(JSON.stringify(x, null, 2)) +
+                "</pre></details>",
+            )
+            .join("") +
+          '<h3 class="sub">Audit log</h3>' +
+          n.audit
+            .map(
+              (e) =>
+                "<details><summary>" +
+                esc(e.event_type.replaceAll("_", " ")) +
+                " · " +
+                short(e.created_at.slice(0, 10)) +
+                "</summary><pre>" +
+                esc(JSON.stringify(e, null, 2)) +
+                "</pre></details>",
+            )
+            .join("");
+      if (tab === "Sources") body = source(r, c.citations);
+      $("detail").innerHTML =
+        '<div class="head pad"><div class="pair"><div><div class="flex"><h2>' +
+        esc(n.notice_type) +
+        '</h2><span class="state">' +
+        n.status +
+        "</span></div><p>" +
+        esc(n.fictional_label) +
+        " · " +
+        esc(c.stage) +
+        "</p></div>" +
+        (active(n)
+          ? '<button class="btn light" id="export">' +
+            icon("file") +
+            " Calendar .ics</button>"
+          : "") +
+        '</div><div class="hero"><div class="tile" aria-hidden="true"><b>' +
+        fmt(d, { month: "short" }).toUpperCase() +
+        "</b><strong>" +
+        day(d).getUTCDate() +
+        "</strong></div><div><small>" +
+        (active(n) ? c.purpose : "Historical date") +
+        '</small><div class="date">' +
+        fmt(d) +
+        "</div><p>" +
+        (active(n) ? timeLabel(n.days_remaining) + " · " : "") +
+        (c.trace.some((s) => s.kind === "roll")
+          ? "Adjusted for nonbusiness days"
+          : c.trace[0].reason === "printed date"
+            ? "As printed"
+            : c.trace[0].reason === "appointment date"
+              ? "As scheduled"
+              : r.window_days === 0
+                ? "Immediate marker"
+                : "Calendar-day estimate") +
+        '</p></div></div></div><div class="tabs">' +
+        tabs
+          .map(
+            (t) =>
+              '<button data-tab="' +
+              t +
+              '" class="' +
+              (tab === t ? "on" : "") +
+              '" aria-pressed="' +
+              (tab === t) +
+              '">' +
+              t +
+              "</button>",
+          )
+          .join("") +
+        '</div><div class="pad">' +
+        body +
+        '</div><div class="versions">Rule v' +
+        c.template_version +
+        " &nbsp; · &nbsp; Calendar " +
+        c.calendar_version +
+        " &nbsp; · &nbsp; Engine " +
+        c.engine_version +
+        "</div>";
+    }
+    function select(id) {
+      selected = notices.find((n) => n.id === +id);
+      tab = "Calculation";
+      renderList();
+      if (innerWidth <= 770) {
+        $("detail").focus({ preventScroll: true });
+        $("detail").scrollIntoView({ block: "start" });
+      } else
+        $("list").querySelector(".selected")?.focus({ preventScroll: true });
+    }
+    $("list").onclick = (e) => {
+      const b = e.target.closest("[data-id]");
+      if (b) select(b.dataset.id);
+      if (e.target.id === "reset") {
+        $("query").value = "";
+        $("filter").value = "active";
+        renderList();
+      }
+    };
+    $("query").oninput = $("filter").onchange = () => {
+      tab = "Calculation";
+      renderList();
+      $("list").scrollTop = 0;
+    };
+    function download(blob, name) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    }
+    $("detail").onclick = async (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.tab) {
+        tab = b.dataset.tab;
+        draw();
+        $("detail").querySelector(".on").focus({ preventScroll: true });
+      }
+      if (b.dataset.link) {
+        $("query").value = "";
+        $("filter").value = "all";
+        select(b.dataset.link);
+        $("list")
+          .querySelector(".selected")
+          ?.scrollIntoView({ block: "nearest" });
+      }
+      if (b.id === "export") {
+        const n = selected;
+        try {
+          download(
+            live
+              ? await api("/notices/" + n.id + "/calendar.ics", null, true)
+              : new Blob([n.ics], { type: "text/calendar" }),
+            "Daymark-" + n.notice_type + "-" + n.id + ".ics",
+          );
+        } catch (err) {
+          b.textContent = err.message;
+        }
+      }
+    };
+    function view(library) {
+      $("board").hidden = library;
+      $("back").hidden = library;
+      $("library").hidden = !library;
+      $("desk").classList.toggle("on", !library);
+      $("lib").classList.toggle("on", library);
+      $("title").textContent = library ? "Rule library" : "Tax notice tracker";
+      $("subtitle").textContent = library
+        ? "8 templates with official sources and review dates."
+        : (live ? "Read-only demo" : "Fictional snapshot") +
+          " · As of " +
+          fmt(stamp);
+    }
+    $("lib").onclick = () => view(true);
+    $("desk").onclick = () => view(false);
+    $("back").onclick = () => {
+      $("queue").scrollIntoView();
+      $("query").focus({ preventScroll: true });
+    };
+    function formFields() {
+      const r = ruleFor($("type").value);
+      currentRule = r;
+      $("help").textContent = r.explanation;
+      for (const [id, show, required] of [
+        ["mail", r.start_date_rule === "mailing_date", true],
+        ["printed", r.window_days !== 0, r.window_days === null],
+        ["appt", r.appointment, false],
+      ]) {
+        const el = $(id),
+          input = el.querySelector("input");
+        el.hidden = !show;
+        input.disabled = !show;
+        input.required = show && required;
+        if (id === "printed")
+          el.firstChild.nodeValue = required
+            ? "Printed response or payment date"
+            : "Printed deadline (optional)";
+      }
+      $("output").innerHTML = "";
+    }
+    $("type").onchange = formFields;
+    $("check").onclick = () => {
+      $("form").reset();
+      $("start").value = stamp;
+      formFields();
+      $("modal").showModal();
+    };
+    $("close").onclick = () => $("modal").close();
+    function offline(d, r) {
+      const warnings = [],
+        results = [];
+      if (d.received_date < d.notice_date)
+        throw Error("Received date cannot precede the notice date.");
+      if (d.mailing_date && d.received_date < d.mailing_date)
+        throw Error("Receipt cannot precede mailing.");
+      if (d.notice_date > stamp)
+        warnings.push("The notice date is in the future.");
+      if (d.received_date >= add(d.notice_date, 14))
+        warnings.push(
+          "Receipt was at least two weeks later. It does not restart the clock.",
+        );
+      if (r.professional_review) warnings.push("Professional review needed.");
+      let date = d[r.start_date_rule],
+        steps = [
+          {
+            kind: "start",
+            date,
+            reason: r.start_date_rule.replaceAll("_", " "),
+          },
+        ];
+      if (r.window_days !== null) {
+        date = add(date, r.window_days);
+        steps.push({ kind: "add", date, reason: String(r.window_days) });
+        if (r.roll_policy === "next_business_day") {
+          while (true) {
+            const weekday = day(date).getUTCDay(),
+              reason =
+                weekday === 0
+                  ? "Sunday"
+                  : weekday === 6
+                    ? "Saturday"
+                    : bundle.holidays[date];
+            if (!reason) break;
+            steps.push({ kind: "roll", date, reason });
+            date = add(date, 1);
+          }
+        }
+        if (d.printed_date && d.printed_date !== date) {
+          steps.push({
+            kind: "printed",
+            date: d.printed_date,
+            reason: "mismatch",
+          });
+          warnings.push(
+            "Dates differ. The earlier date is flagged. Verify the printed date with a professional.",
+          );
+          if (d.printed_date < date) date = d.printed_date;
+        }
+      }
+      results.push({
+        purpose: r.title,
+        deadline_date: date,
+        trace: [...steps, { kind: "final", date }],
+      });
+      if (d.appointment_date)
+        results.push({
+          purpose: "Appointment",
+          deadline_date: d.appointment_date,
+          trace: [
+            {
+              kind: "start",
+              date: d.appointment_date,
+              reason: "appointment date",
+            },
+            { kind: "final", date: d.appointment_date },
+          ],
+        });
+      return { warnings, results };
+    }
+    function previewCalendar(results, code) {
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Daymark//Fictional preview//EN",
+      ];
+      const compact = (d) => d.replaceAll("-", "");
+      results.forEach((c, i) =>
+        currentRule.reminder_offsets.concat([null]).forEach((n) => {
+          const d = add(c.deadline_date, -(n || 0));
+          lines.push(
+            "BEGIN:VEVENT",
+            "UID:" +
+              code +
+              "-" +
+              compact(c.deadline_date) +
+              "-" +
+              i +
+              "-" +
+              (n ?? "due") +
+              "@daymark.invalid",
+            "DTSTAMP:" + compact(stamp) + "T000000Z",
+            "DTSTART;VALUE=DATE:" + compact(d),
+            "DTEND;VALUE=DATE:" + compact(add(d, 1)),
+            "SUMMARY:Fictional " +
+              code +
+              " " +
+              (n === null ? c.purpose : "Reminder " + n + "d"),
+            "DESCRIPTION:" +
+              fmt(d).replaceAll(",", "\\,") +
+              ". Fictional. No tax or legal advice. Check the printed date.",
+            "END:VEVENT",
+          );
+        }),
+      );
+      lines.push("END:VCALENDAR");
+      return new Blob(
+        [
+          lines
+            .map((line) => line.match(/.{1,70}/g).join("\r\n "))
+            .join("\r\n") + "\r\n",
+        ],
+        { type: "text/calendar" },
+      );
+    }
+    $("form").oninput = () => {
+      $("output").innerHTML = "";
+    };
+    $("form").onsubmit = async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(
+          [...new FormData(e.target)].filter(([k, v]) => v),
+        ),
+        r = currentRule;
+      try {
+        const out = live ? await api("/compute", d) : offline(d, r);
+        $("output").innerHTML =
+          out.results
+            .map(
+              (c) =>
+                "<h3>" +
+                esc(c.purpose) +
+                "</h3><h2>" +
+                fmt(c.deadline_date) +
+                '</h2><div class="sub">' +
+                trace(c) +
+                "</div>",
+            )
+            .join("") +
+          notes([
+            ...new Set([...out.warnings, ...(out.results[0].warnings || [])]),
+          ]) +
+          '<button class="btn light sub" id="savePreview">Download calendar .ics</button><details><summary>Rule v' +
+          r.version +
+          " and sources</summary>" +
+          source(r) +
+          "</details>";
+        $("savePreview").onclick = () =>
+          download(
+            previewCalendar(out.results, d.notice_type),
+            "Daymark-preview.ics",
+          );
+      } catch (err) {
+        $("output").textContent = err.message;
+      }
+      $("output").scrollIntoView({ block: "start" });
+    };
+    async function startApp() {
+      [rules, notices] = live
+        ? await Promise.all([api("/templates"), api("/notices")])
+        : [bundle.rules, bundle.notices];
+      notices.sort(
+        (a, b) =>
+          Number(active(b)) - Number(active(a)) ||
+          (a.next_date || a.notice_date).localeCompare(
+            b.next_date || b.notice_date,
+          ) ||
+          a.id - b.id,
+      );
+      selected =
+        notices.find(
+          (n) => n.fictional_label === "Fictional Cedar 001" && active(n),
+        ) || notices[0];
+      $("library").innerHTML = rules
+        .map(
+          (r) =>
+            '<article class="panel pad"><div class="eyebrow">' +
+            [r.notice_type, ...r.aliases].join(" / ") +
+            "</div>" +
+            source(r) +
+            "</article>",
+        )
+        .join("");
+      $("type").innerHTML = rules
+        .flatMap((r) =>
+          [r.notice_type, ...r.aliases].map(
+            (code) =>
+              '<option value="' +
+              code +
+              '">' +
+              code +
+              " · " +
+              (r.stage[code] || r.title) +
+              "</option>",
+          ),
+        )
+        .join("");
+      for (const input of document.querySelectorAll("input[type=date]")) {
+        input.min = "2022-01-01";
+        input.max = "2035-12-31";
+      }
+      if (live)
+        $("footer").innerHTML += ' &nbsp; <a href="/docs">API docs ↗</a>';
+      view(false);
+      renderList();
+    }
+    startApp().catch((err) => {
+      $("subtitle").textContent = "Unable to load notices. " + err.message;
+    });
+  </script>
+</html>

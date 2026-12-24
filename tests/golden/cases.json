@@ -1,0 +1,1722 @@
+[
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2026-11-25",
+      "received_date": "2026-11-30"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-28"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-11-25",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-12-25",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-12-25",
+          "Christmas Day"
+        ],
+        [
+          "roll",
+          "2026-12-26",
+          "Saturday"
+        ],
+        [
+          "roll",
+          "2026-12-27",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2026-12-28"
+        ]
+      ]
+    ],
+    "why": "Christmas on Friday is followed by two weekend days."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2026-12-02"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-04"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-02",
+          "notice date"
+        ],
+        [
+          "add",
+          "2027-01-01",
+          "30"
+        ],
+        [
+          "roll",
+          "2027-01-01",
+          "New Year's Day"
+        ],
+        [
+          "roll",
+          "2027-01-02",
+          "Saturday"
+        ],
+        [
+          "roll",
+          "2027-01-03",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2027-01-04"
+        ]
+      ]
+    ],
+    "why": "New Year opens a three-day closure."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2026-12-09"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-08"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-09",
+          "notice date"
+        ],
+        [
+          "add",
+          "2027-01-08",
+          "30"
+        ],
+        [
+          "final",
+          "2027-01-08"
+        ]
+      ]
+    ],
+    "why": "A December window crosses into January."
+  },
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2026-12-15",
+      "received_date": "2027-01-06"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-14"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-15",
+          "notice date"
+        ],
+        [
+          "add",
+          "2027-01-14",
+          "30"
+        ],
+        [
+          "final",
+          "2027-01-14"
+        ]
+      ]
+    ],
+    "why": "Receipt is context only."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2026-12-18"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-19"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-18",
+          "notice date"
+        ],
+        [
+          "add",
+          "2027-01-17",
+          "30"
+        ],
+        [
+          "roll",
+          "2027-01-17",
+          "Sunday"
+        ],
+        [
+          "roll",
+          "2027-01-18",
+          "Martin Luther King Jr. Day"
+        ],
+        [
+          "final",
+          "2027-01-19"
+        ]
+      ]
+    ],
+    "why": "Sunday and the third Monday in January both roll."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2024-01-30"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-02-29"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-01-30",
+          "notice date"
+        ],
+        [
+          "add",
+          "2024-02-29",
+          "30"
+        ],
+        [
+          "final",
+          "2024-02-29"
+        ]
+      ]
+    ],
+    "why": "Leap day is a valid Thursday."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2023-01-30"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2023-03-01"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2023-01-30",
+          "notice date"
+        ],
+        [
+          "add",
+          "2023-03-01",
+          "30"
+        ],
+        [
+          "final",
+          "2023-03-01"
+        ]
+      ]
+    ],
+    "why": "A non-leap February has only 28 days."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2024-02-15"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-03-18"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-02-15",
+          "notice date"
+        ],
+        [
+          "add",
+          "2024-03-16",
+          "30"
+        ],
+        [
+          "roll",
+          "2024-03-16",
+          "Saturday"
+        ],
+        [
+          "roll",
+          "2024-03-17",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2024-03-18"
+        ]
+      ]
+    ],
+    "why": "Leap day falls inside the window and day 30 is Saturday."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2026-06-03"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-07-06"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-06-03",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-07-03",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-07-03",
+          "Independence Day (observed)"
+        ],
+        [
+          "roll",
+          "2026-07-04",
+          "Saturday"
+        ],
+        [
+          "roll",
+          "2026-07-05",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2026-07-06"
+        ]
+      ]
+    ],
+    "why": "Friday observes Saturday Independence Day."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2027-06-04"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-07-06"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2027-06-04",
+          "notice date"
+        ],
+        [
+          "add",
+          "2027-07-04",
+          "30"
+        ],
+        [
+          "roll",
+          "2027-07-04",
+          "Sunday"
+        ],
+        [
+          "roll",
+          "2027-07-05",
+          "Independence Day (observed)"
+        ],
+        [
+          "final",
+          "2027-07-06"
+        ]
+      ]
+    ],
+    "why": "Sunday Independence Day is observed Monday."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2026-12-31"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-02-01"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-31",
+          "notice date"
+        ],
+        [
+          "add",
+          "2027-01-30",
+          "30"
+        ],
+        [
+          "roll",
+          "2027-01-30",
+          "Saturday"
+        ],
+        [
+          "roll",
+          "2027-01-31",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2027-02-01"
+        ]
+      ]
+    ],
+    "why": "December 31 plus 30 reaches Saturday."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2026-10-26"
+    },
+    "base": "2026-11-25",
+    "extra": 30,
+    "expected": [
+      "2026-12-28"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-11-25",
+          "prior deadline"
+        ],
+        [
+          "add",
+          "2026-12-25",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-12-25",
+          "Christmas Day"
+        ],
+        [
+          "roll",
+          "2026-12-26",
+          "Saturday"
+        ],
+        [
+          "roll",
+          "2026-12-27",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2026-12-28"
+        ]
+      ]
+    ],
+    "why": "An approved 30 days from November 25 reaches Christmas."
+  },
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2026-10-27"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-11-27"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-10-27",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-11-26",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-11-26",
+          "Thanksgiving Day"
+        ],
+        [
+          "final",
+          "2026-11-27"
+        ]
+      ]
+    ],
+    "why": "Thanksgiving is the fourth Thursday in November."
+  },
+  {
+    "inputs": {
+      "notice_type": "LETTER 1058",
+      "notice_date": "2026-08-08"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-09-08"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-08-08",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-09-07",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-09-07",
+          "Labor Day"
+        ],
+        [
+          "final",
+          "2026-09-08"
+        ]
+      ]
+    ],
+    "why": "Labor Day is the first Monday in September."
+  },
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2026-03-17"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-04-17"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-03-17",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-04-16",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-04-16",
+          "DC Emancipation Day"
+        ],
+        [
+          "final",
+          "2026-04-17"
+        ]
+      ]
+    ],
+    "why": "DC Emancipation Day follows the calendar policy."
+  },
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2026-10-12"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-11-12"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-10-12",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-11-11",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-11-11",
+          "Veterans Day"
+        ],
+        [
+          "final",
+          "2026-11-12"
+        ]
+      ]
+    ],
+    "why": "Veterans Day falls on a Wednesday."
+  },
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2026-05-20"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-06-22"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-05-20",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-06-19",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-06-19",
+          "Juneteenth"
+        ],
+        [
+          "roll",
+          "2026-06-20",
+          "Saturday"
+        ],
+        [
+          "roll",
+          "2026-06-21",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2026-06-22"
+        ]
+      ]
+    ],
+    "why": "Juneteenth is followed by the weekend."
+  },
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2026-04-25"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-05-26"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-04-25",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-05-25",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-05-25",
+          "Memorial Day"
+        ],
+        [
+          "final",
+          "2026-05-26"
+        ]
+      ]
+    ],
+    "why": "The last Monday in May is Memorial Day."
+  },
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2026-01-17"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-02-17"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-01-17",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-02-16",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-02-16",
+          "Washington's Birthday"
+        ],
+        [
+          "final",
+          "2026-02-17"
+        ]
+      ]
+    ],
+    "why": "The third Monday in February rolls."
+  },
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2026-09-12"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-10-13"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-09-12",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-10-12",
+          "30"
+        ],
+        [
+          "roll",
+          "2026-10-12",
+          "Columbus Day"
+        ],
+        [
+          "final",
+          "2026-10-13"
+        ]
+      ]
+    ],
+    "why": "The second Monday in October rolls."
+  },
+  {
+    "inputs": {
+      "notice_type": "LT11",
+      "notice_date": "2027-12-01"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2028-01-03"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2027-12-01",
+          "notice date"
+        ],
+        [
+          "add",
+          "2027-12-31",
+          "30"
+        ],
+        [
+          "roll",
+          "2027-12-31",
+          "New Year's Day (observed)"
+        ],
+        [
+          "roll",
+          "2028-01-01",
+          "Saturday"
+        ],
+        [
+          "roll",
+          "2028-01-02",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2028-01-03"
+        ]
+      ]
+    ],
+    "why": "Saturday New Year is observed in the prior year."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP3219A",
+      "notice_date": "2026-09-28",
+      "mailing_date": "2026-10-01"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-30"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-10-01",
+          "mailing date"
+        ],
+        [
+          "add",
+          "2026-12-30",
+          "90"
+        ],
+        [
+          "final",
+          "2026-12-30"
+        ]
+      ]
+    ],
+    "why": "October 1 mailing starts the count even though the notice date is earlier."
+  },
+  {
+    "inputs": {
+      "notice_type": "DEFICIENCY",
+      "notice_date": "2026-10-14",
+      "mailing_date": "2026-10-15"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-13"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-10-15",
+          "mailing date"
+        ],
+        [
+          "add",
+          "2027-01-13",
+          "90"
+        ],
+        [
+          "final",
+          "2027-01-13"
+        ]
+      ]
+    ],
+    "why": "Three months span a year boundary."
+  },
+  {
+    "inputs": {
+      "notice_type": "DEFICIENCY",
+      "notice_date": "2024-01-01",
+      "mailing_date": "2024-01-01"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-04-01"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-01-01",
+          "mailing date"
+        ],
+        [
+          "add",
+          "2024-03-31",
+          "90"
+        ],
+        [
+          "roll",
+          "2024-03-31",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2024-04-01"
+        ]
+      ]
+    ],
+    "why": "Leap year day 91 is Sunday."
+  },
+  {
+    "inputs": {
+      "notice_type": "DEFICIENCY",
+      "notice_date": "2026-09-25",
+      "mailing_date": "2026-09-26"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-28"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-09-26",
+          "mailing date"
+        ],
+        [
+          "add",
+          "2026-12-25",
+          "90"
+        ],
+        [
+          "roll",
+          "2026-12-25",
+          "Christmas Day"
+        ],
+        [
+          "roll",
+          "2026-12-26",
+          "Saturday"
+        ],
+        [
+          "roll",
+          "2026-12-27",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2026-12-28"
+        ]
+      ]
+    ],
+    "why": "Ninety days from September 26 reaches Christmas."
+  },
+  {
+    "inputs": {
+      "notice_type": "DEFICIENCY",
+      "notice_date": "2026-11-30",
+      "mailing_date": "2026-11-30"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-03-01"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-11-30",
+          "mailing date"
+        ],
+        [
+          "add",
+          "2027-02-28",
+          "90"
+        ],
+        [
+          "roll",
+          "2027-02-28",
+          "Sunday"
+        ],
+        [
+          "final",
+          "2027-03-01"
+        ]
+      ]
+    ],
+    "why": "February ends on Sunday."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP11",
+      "notice_date": "2026-12-03",
+      "printed_date": "2026-12-31"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-31"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-31",
+          "printed date"
+        ],
+        [
+          "final",
+          "2026-12-31"
+        ]
+      ]
+    ],
+    "why": "The disagreement date is independent of payment."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP11",
+      "notice_date": "2026-12-18",
+      "printed_date": "2027-01-12"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-12"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2027-01-12",
+          "printed date"
+        ],
+        [
+          "final",
+          "2027-01-12"
+        ]
+      ]
+    ],
+    "why": "The disagreement date is independent of payment."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP11",
+      "notice_date": "2024-02-01",
+      "printed_date": "2024-02-29"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-02-29"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-02-29",
+          "printed date"
+        ],
+        [
+          "final",
+          "2024-02-29"
+        ]
+      ]
+    ],
+    "why": "The disagreement date is independent of payment."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP12",
+      "notice_date": "2026-12-03",
+      "printed_date": "2026-12-31"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-31"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-31",
+          "printed date"
+        ],
+        [
+          "final",
+          "2026-12-31"
+        ]
+      ]
+    ],
+    "why": "The adjustment uses the stated response date."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP12",
+      "notice_date": "2026-12-18",
+      "printed_date": "2027-01-12"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-12"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2027-01-12",
+          "printed date"
+        ],
+        [
+          "final",
+          "2027-01-12"
+        ]
+      ]
+    ],
+    "why": "The adjustment uses the stated response date."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP12",
+      "notice_date": "2024-02-01",
+      "printed_date": "2024-02-29"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-02-29"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-02-29",
+          "printed date"
+        ],
+        [
+          "final",
+          "2024-02-29"
+        ]
+      ]
+    ],
+    "why": "The adjustment uses the stated response date."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP14",
+      "notice_date": "2026-12-03",
+      "printed_date": "2026-12-31"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-31"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-31",
+          "printed date"
+        ],
+        [
+          "final",
+          "2026-12-31"
+        ]
+      ]
+    ],
+    "why": "No universal payment interval is assumed."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP14",
+      "notice_date": "2026-12-18",
+      "printed_date": "2027-01-12"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-12"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2027-01-12",
+          "printed date"
+        ],
+        [
+          "final",
+          "2027-01-12"
+        ]
+      ]
+    ],
+    "why": "No universal payment interval is assumed."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP14",
+      "notice_date": "2024-02-01",
+      "printed_date": "2024-02-29"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-02-29"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-02-29",
+          "printed date"
+        ],
+        [
+          "final",
+          "2024-02-29"
+        ]
+      ]
+    ],
+    "why": "No universal payment interval is assumed."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP501",
+      "notice_date": "2026-12-03",
+      "printed_date": "2026-12-31"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-31"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-31",
+          "printed date"
+        ],
+        [
+          "final",
+          "2026-12-31"
+        ]
+      ]
+    ],
+    "why": "The first reminder carries a due date."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP501",
+      "notice_date": "2026-12-18",
+      "printed_date": "2027-01-12"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-12"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2027-01-12",
+          "printed date"
+        ],
+        [
+          "final",
+          "2027-01-12"
+        ]
+      ]
+    ],
+    "why": "The first reminder carries a due date."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP501",
+      "notice_date": "2024-02-01",
+      "printed_date": "2024-02-29"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-02-29"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-02-29",
+          "printed date"
+        ],
+        [
+          "final",
+          "2024-02-29"
+        ]
+      ]
+    ],
+    "why": "The first reminder carries a due date."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP503",
+      "notice_date": "2026-12-03",
+      "printed_date": "2026-12-31"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-31"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-31",
+          "printed date"
+        ],
+        [
+          "final",
+          "2026-12-31"
+        ]
+      ]
+    ],
+    "why": "The second reminder has its own due date."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP503",
+      "notice_date": "2026-12-18",
+      "printed_date": "2027-01-12"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-12"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2027-01-12",
+          "printed date"
+        ],
+        [
+          "final",
+          "2027-01-12"
+        ]
+      ]
+    ],
+    "why": "The second reminder has its own due date."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP503",
+      "notice_date": "2024-02-01",
+      "printed_date": "2024-02-29"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-02-29"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-02-29",
+          "printed date"
+        ],
+        [
+          "final",
+          "2024-02-29"
+        ]
+      ]
+    ],
+    "why": "The second reminder has its own due date."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP75",
+      "notice_date": "2026-12-03",
+      "printed_date": "2026-12-31",
+      "appointment_date": "2027-01-05"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-31",
+      "2027-01-05"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-31",
+          "printed date"
+        ],
+        [
+          "final",
+          "2026-12-31"
+        ]
+      ],
+      [
+        [
+          "start",
+          "2027-01-05",
+          "appointment date"
+        ],
+        [
+          "final",
+          "2027-01-05"
+        ]
+      ]
+    ],
+    "why": "A document request has its own date and the appointment stays separate."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP75",
+      "notice_date": "2026-12-18",
+      "printed_date": "2027-01-12",
+      "appointment_date": "2027-01-08"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-12",
+      "2027-01-08"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2027-01-12",
+          "printed date"
+        ],
+        [
+          "final",
+          "2027-01-12"
+        ]
+      ],
+      [
+        [
+          "start",
+          "2027-01-08",
+          "appointment date"
+        ],
+        [
+          "final",
+          "2027-01-08"
+        ]
+      ]
+    ],
+    "why": "A document request has its own date and the appointment stays separate."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP75",
+      "notice_date": "2024-02-01",
+      "printed_date": "2024-02-29",
+      "appointment_date": "2024-03-04"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-02-29",
+      "2024-03-04"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-02-29",
+          "printed date"
+        ],
+        [
+          "final",
+          "2024-02-29"
+        ]
+      ],
+      [
+        [
+          "start",
+          "2024-03-04",
+          "appointment date"
+        ],
+        [
+          "final",
+          "2024-03-04"
+        ]
+      ]
+    ],
+    "why": "A document request has its own date and the appointment stays separate."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP504",
+      "notice_date": "2026-12-23"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-23"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-23",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-12-23",
+          "0"
+        ],
+        [
+          "final",
+          "2026-12-23"
+        ]
+      ]
+    ],
+    "why": "Immediate means the notice date, even during a closure."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP504",
+      "notice_date": "2026-12-25"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-25"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-25",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-12-25",
+          "0"
+        ],
+        [
+          "final",
+          "2026-12-25"
+        ]
+      ]
+    ],
+    "why": "Immediate means the notice date, even during a closure."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP504",
+      "notice_date": "2026-12-27"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-27"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-27",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-12-27",
+          "0"
+        ],
+        [
+          "final",
+          "2026-12-27"
+        ]
+      ]
+    ],
+    "why": "Immediate means the notice date, even during a closure."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP504",
+      "notice_date": "2024-02-29"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-02-29"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-02-29",
+          "notice date"
+        ],
+        [
+          "add",
+          "2024-02-29",
+          "0"
+        ],
+        [
+          "final",
+          "2024-02-29"
+        ]
+      ]
+    ],
+    "why": "Immediate means the notice date, even during a closure."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP504",
+      "notice_date": "2026-12-31"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-31"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-31",
+          "notice date"
+        ],
+        [
+          "add",
+          "2026-12-31",
+          "0"
+        ],
+        [
+          "final",
+          "2026-12-31"
+        ]
+      ]
+    ],
+    "why": "Immediate means the notice date, even during a closure."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP75",
+      "notice_date": "2026-12-01",
+      "printed_date": "2026-12-26"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2026-12-26"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-26",
+          "printed date"
+        ],
+        [
+          "final",
+          "2026-12-26"
+        ]
+      ]
+    ],
+    "why": "A printed Saturday is preserved without assuming extra time."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2024-01-01"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2024-01-31"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2024-01-01",
+          "notice date"
+        ],
+        [
+          "add",
+          "2024-01-31",
+          "30"
+        ],
+        [
+          "final",
+          "2024-01-31"
+        ]
+      ]
+    ],
+    "why": "The original deadline precedes reissue."
+  },
+  {
+    "inputs": {
+      "notice_type": "CP2000",
+      "notice_date": "2026-12-07"
+    },
+    "base": null,
+    "extra": 0,
+    "expected": [
+      "2027-01-06"
+    ],
+    "trace": [
+      [
+        [
+          "start",
+          "2026-12-07",
+          "notice date"
+        ],
+        [
+          "add",
+          "2027-01-06",
+          "30"
+        ],
+        [
+          "final",
+          "2027-01-06"
+        ]
+      ]
+    ],
+    "why": "Reissue replaces the expired January 2024 deadline."
+  }
+]

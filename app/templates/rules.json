@@ -1,0 +1,332 @@
+[
+  {
+    "notice_type": "CP2000",
+    "aliases": [],
+    "title": "Proposed return change",
+    "stage": {
+      "CP2000": "Proposed return change"
+    },
+    "version": "1.0",
+    "window_days": 30,
+    "unit": "calendar days",
+    "start_date_rule": "notice_date",
+    "roll_policy": "next_business_day",
+    "extension_policy": "available",
+    "reminder_offsets": [
+      14,
+      7,
+      2,
+      0
+    ],
+    "explanation": "Domestic example. Use 30 days from the notice as a planning estimate. The IRS describes 60 days for people living abroad. Check the reply date on the letter. Only record an extension already approved.",
+    "citations": [
+      {
+        "title": "IRS · CP2000 series",
+        "url": "https://www.irs.gov/individuals/understanding-your-cp2000-series-notice",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS Topic 652 · Response time",
+        "url": "https://www.irs.gov/taxtopics/tc652",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS Publication 5181 · Additional time",
+        "url": "https://www.irs.gov/pub/irs-pdf/p5181.pdf",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS Publication 509 · Holidays",
+        "url": "https://www.irs.gov/publications/p509",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "OPM · Federal holidays",
+        "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "accessed": "2026-12-23"
+      }
+    ],
+    "effective_from": "2022-01-01",
+    "reviewed": "2026-12-23",
+    "review_by": "2027-06-23"
+  },
+  {
+    "notice_type": "CP11",
+    "aliases": [
+      "CP12"
+    ],
+    "title": "Return adjustment",
+    "stage": {
+      "CP11": "Balance adjustment",
+      "CP12": "Refund adjustment"
+    },
+    "version": "1.0",
+    "window_days": null,
+    "unit": "calendar days",
+    "start_date_rule": "printed_date",
+    "roll_policy": "none",
+    "extension_policy": "unknown",
+    "reminder_offsets": [
+      14,
+      7,
+      2,
+      0
+    ],
+    "explanation": "Track the printed disagreement date. A payment date can be different. This template does not infer a legal window from the notice code.",
+    "citations": [
+      {
+        "title": "IRS · Understanding CP11",
+        "url": "https://www.irs.gov/individuals/understanding-your-cp11-notice",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS · Understanding CP12",
+        "url": "https://www.irs.gov/individuals/understanding-your-cp12-notice",
+        "accessed": "2026-12-23"
+      }
+    ],
+    "effective_from": "2022-01-01",
+    "reviewed": "2026-12-23",
+    "review_by": "2027-06-23"
+  },
+  {
+    "notice_type": "CP14",
+    "aliases": [],
+    "title": "First balance notice",
+    "stage": {
+      "CP14": "First balance notice"
+    },
+    "version": "1.0",
+    "window_days": null,
+    "unit": "calendar days",
+    "start_date_rule": "printed_date",
+    "roll_policy": "none",
+    "extension_policy": "unknown",
+    "reminder_offsets": [
+      14,
+      7,
+      2,
+      0
+    ],
+    "explanation": "Track the printed payment date. Separate dispute dates and relief provisions are outside this example.",
+    "citations": [
+      {
+        "title": "IRS · Understanding CP14",
+        "url": "https://www.irs.gov/individuals/understanding-your-cp14-notice",
+        "accessed": "2026-12-23"
+      }
+    ],
+    "effective_from": "2022-01-01",
+    "reviewed": "2026-12-23",
+    "review_by": "2027-06-23"
+  },
+  {
+    "notice_type": "CP501",
+    "aliases": [
+      "CP503"
+    ],
+    "title": "Balance reminder",
+    "stage": {
+      "CP501": "First balance reminder",
+      "CP503": "Second balance reminder"
+    },
+    "version": "1.0",
+    "window_days": null,
+    "unit": "calendar days",
+    "start_date_rule": "printed_date",
+    "roll_policy": "none",
+    "extension_policy": "unknown",
+    "reminder_offsets": [
+      14,
+      7,
+      2,
+      0
+    ],
+    "explanation": "Use the printed payment date for this stage. Each reminder has its own date.",
+    "citations": [
+      {
+        "title": "IRS · Understanding CP501",
+        "url": "https://www.irs.gov/individuals/understanding-your-cp501-notice",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS · Understanding CP503",
+        "url": "https://www.irs.gov/individuals/understanding-your-cp503-notice",
+        "accessed": "2026-12-23"
+      }
+    ],
+    "effective_from": "2022-01-01",
+    "reviewed": "2026-12-23",
+    "review_by": "2027-06-23"
+  },
+  {
+    "notice_type": "CP504",
+    "aliases": [],
+    "title": "Intent to levy",
+    "stage": {
+      "CP504": "Intent to levy"
+    },
+    "version": "1.0",
+    "window_days": 0,
+    "unit": "calendar days",
+    "start_date_rule": "notice_date",
+    "roll_policy": "none",
+    "extension_policy": "unknown",
+    "reminder_offsets": [
+      14,
+      7,
+      2,
+      0
+    ],
+    "explanation": "The IRS describes immediate payment. The notice date is an immediate tracking marker only. No levy date or hearing period is inferred.",
+    "citations": [
+      {
+        "title": "IRS · Understanding CP504",
+        "url": "https://www.irs.gov/individuals/understanding-your-cp504-notice",
+        "accessed": "2026-12-23"
+      }
+    ],
+    "effective_from": "2022-01-01",
+    "reviewed": "2026-12-23",
+    "review_by": "2027-06-23",
+    "professional_review": true
+  },
+  {
+    "notice_type": "LT11",
+    "aliases": [
+      "LETTER 1058",
+      "1058"
+    ],
+    "title": "Hearing request",
+    "stage": {
+      "LT11": "Hearing request"
+    },
+    "version": "1.0",
+    "window_days": 30,
+    "unit": "calendar days",
+    "start_date_rule": "notice_date",
+    "roll_policy": "next_business_day",
+    "extension_policy": "unknown",
+    "reminder_offsets": [
+      14,
+      7,
+      2,
+      0
+    ],
+    "explanation": "For a levy hearing request, day one is the day after the notice date. Missing this window can affect hearing rights. Check the printed deadline and seek professional review.",
+    "citations": [
+      {
+        "title": "IRS · LT11 and Letter 1058",
+        "url": "https://www.irs.gov/individuals/understanding-your-lt11-notice-or-letter-1058",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS · Collection appeal rights",
+        "url": "https://www.irs.gov/irm/part5/irm_05-019-008",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS · Hearing timeliness",
+        "url": "https://www.irs.gov/irm/part8/irm_08-022-005",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS Publication 509 · Holidays",
+        "url": "https://www.irs.gov/publications/p509",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "OPM · Federal holidays",
+        "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "accessed": "2026-12-23"
+      }
+    ],
+    "effective_from": "2022-01-01",
+    "reviewed": "2026-12-23",
+    "review_by": "2027-06-23",
+    "professional_review": true
+  },
+  {
+    "notice_type": "DEFICIENCY",
+    "aliases": [
+      "CP3219A",
+      "90-DAY LETTER",
+      "NOTICE OF DEFICIENCY"
+    ],
+    "title": "Tax Court petition",
+    "stage": {
+      "DEFICIENCY": "Tax Court petition"
+    },
+    "version": "1.0",
+    "window_days": 90,
+    "unit": "calendar days",
+    "start_date_rule": "mailing_date",
+    "roll_policy": "next_business_day",
+    "extension_policy": "unavailable",
+    "reminder_offsets": [
+      14,
+      7,
+      2,
+      0
+    ],
+    "explanation": "Professional review essential. This domestic example uses 90 days from mailing. Some international cases use 150 days. The printed petition date and special rules need separate review. No extension is modeled.",
+    "citations": [
+      {
+        "title": "IRS · Statutory notices of deficiency",
+        "url": "https://www.irs.gov/irm/part4/irm_04-008-009",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS · Understanding CP3219A",
+        "url": "https://www.irs.gov/individuals/understanding-your-cp3219a-notice",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS Publication 509 · Holidays",
+        "url": "https://www.irs.gov/publications/p509",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "OPM · Federal holidays",
+        "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "accessed": "2026-12-23"
+      }
+    ],
+    "effective_from": "2022-01-01",
+    "reviewed": "2026-12-23",
+    "review_by": "2027-06-23",
+    "professional_review": true
+  },
+  {
+    "notice_type": "CP75",
+    "aliases": [],
+    "title": "Examination documents",
+    "stage": {
+      "CP75": "Examination documents"
+    },
+    "version": "1.0",
+    "window_days": null,
+    "unit": "calendar days",
+    "start_date_rule": "printed_date",
+    "roll_policy": "none",
+    "extension_policy": "unknown",
+    "reminder_offsets": [
+      14,
+      7,
+      2,
+      0
+    ],
+    "explanation": "Track the document response date from the fictional letter. If a separate appointment exists, record it exactly as scheduled. CP75 alone does not imply an appointment.",
+    "citations": [
+      {
+        "title": "IRS · Understanding CP75",
+        "url": "https://www.irs.gov/individuals/understanding-your-cp75-notice",
+        "accessed": "2026-12-23"
+      }
+    ],
+    "effective_from": "2022-01-01",
+    "reviewed": "2026-12-23",
+    "review_by": "2027-06-23",
+    "appointment": true
+  }
+]

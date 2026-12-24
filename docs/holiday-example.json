@@ -1,0 +1,143 @@
+{
+  "results": [
+    {
+      "deadline_date": "2026-12-28",
+      "summary": "Hearing request is tracked for Monday, December 28, 2026.",
+      "trace": [
+        {
+          "kind": "start",
+          "date": "2026-11-25",
+          "reason": "notice date",
+          "text": "Use the notice date of Wednesday, November 25, 2026."
+        },
+        {
+          "kind": "add",
+          "date": "2026-12-25",
+          "reason": "30",
+          "text": "Add 30 calendar days to reach Friday, December 25, 2026."
+        },
+        {
+          "kind": "roll",
+          "date": "2026-12-25",
+          "reason": "Christmas Day",
+          "text": "Skip Friday, December 25, 2026 (Christmas Day)."
+        },
+        {
+          "kind": "roll",
+          "date": "2026-12-26",
+          "reason": "Saturday",
+          "text": "Skip Saturday, December 26, 2026 (Saturday)."
+        },
+        {
+          "kind": "roll",
+          "date": "2026-12-27",
+          "reason": "Sunday",
+          "text": "Skip Sunday, December 27, 2026 (Sunday)."
+        },
+        {
+          "kind": "final",
+          "date": "2026-12-28",
+          "reason": "Hearing request",
+          "text": "Track Monday, December 28, 2026."
+        }
+      ],
+      "warnings": [
+        "Professional review needed. For a levy hearing request, day one is the day after the notice date. Missing this window can affect hearing rights. Check the printed deadline and seek professional review.",
+        "Domestic planning estimate. Check the printed date and any special rules."
+      ],
+      "template_version": "1.0",
+      "calendar_version": "us-dc-1",
+      "engine_version": "1.0.0",
+      "citations": [
+        {
+          "title": "IRS · LT11 and Letter 1058",
+          "url": "https://www.irs.gov/individuals/understanding-your-lt11-notice-or-letter-1058",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "IRS · Collection appeal rights",
+          "url": "https://www.irs.gov/irm/part5/irm_05-019-008",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "IRS · Hearing timeliness",
+          "url": "https://www.irs.gov/irm/part8/irm_08-022-005",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "IRS Publication 509 · Holidays",
+          "url": "https://www.irs.gov/publications/p509",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "OPM · Federal holidays",
+          "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "stage": "Hearing request",
+      "purpose": "Hearing request",
+      "limits": "Fictional notices only. No tax or legal advice. If dates differ, trust the printed date, seek qualified help and record a correction. Estimates depend on the inputs and cited rule."
+    }
+  ],
+  "template": {
+    "notice_type": "LT11",
+    "aliases": [
+      "LETTER 1058",
+      "1058"
+    ],
+    "title": "Hearing request",
+    "stage": {
+      "LT11": "Hearing request"
+    },
+    "version": "1.0",
+    "window_days": 30,
+    "unit": "calendar days",
+    "start_date_rule": "notice_date",
+    "roll_policy": "next_business_day",
+    "extension_policy": "unknown",
+    "reminder_offsets": [
+      14,
+      7,
+      2,
+      0
+    ],
+    "explanation": "For a levy hearing request, day one is the day after the notice date. Missing this window can affect hearing rights. Check the printed deadline and seek professional review.",
+    "citations": [
+      {
+        "title": "IRS · LT11 and Letter 1058",
+        "url": "https://www.irs.gov/individuals/understanding-your-lt11-notice-or-letter-1058",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS · Collection appeal rights",
+        "url": "https://www.irs.gov/irm/part5/irm_05-019-008",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS · Hearing timeliness",
+        "url": "https://www.irs.gov/irm/part8/irm_08-022-005",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "IRS Publication 509 · Holidays",
+        "url": "https://www.irs.gov/publications/p509",
+        "accessed": "2026-12-23"
+      },
+      {
+        "title": "OPM · Federal holidays",
+        "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "accessed": "2026-12-23"
+      }
+    ],
+    "effective_from": "2022-01-01",
+    "effective_until": null,
+    "reviewed": "2026-12-23",
+    "review_by": "2027-06-23",
+    "appointment": false,
+    "professional_review": true,
+    "status": "active"
+  },
+  "warnings": [],
+  "limits": "Fictional notices only. No tax or legal advice. If dates differ, trust the printed date, seek qualified help and record a correction. Estimates depend on the inputs and cited rule."
+}

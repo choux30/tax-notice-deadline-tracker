@@ -1,0 +1,12 @@
+.env*
+__pycache__/
+*.pyc
+*.egg-info/
+.*cache/
+.venv/
+build/
+dist/
+.DS_Store
+.git/
+docs/
+.github/
