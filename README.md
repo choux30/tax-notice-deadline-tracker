@@ -2,6 +2,8 @@
 
 # Daymark | Tax Notice Deadline Tracker API
 
+Demo: service runs locally (see Quick start). A hosted demo is an optional second Render service, not yet stood up.
+
 A notice can arrive weeks after the date that starts its clock. Daymark keeps those dates separate, shows each step and retains the original calculation when a notice changes. The service uses Python, FastAPI and PostgreSQL. The included dashboard is read-only and runs without a sign-up.
 
 ## Run locally on a Mac
